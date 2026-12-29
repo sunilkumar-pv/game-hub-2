@@ -22,6 +22,8 @@ const GameDetailPage = () => {
       <GameAttributes game={game} />
 
       <GameTrailer gameId={game.id} />
+
+      <GameDetailPage gameId={game.id} />
     </>
   );
 };
