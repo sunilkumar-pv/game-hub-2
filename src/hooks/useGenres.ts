@@ -15,7 +15,7 @@ const apiClient = new APIClient<Genre>('/genres');
 
 const useGenres = () => useQuery({
     queryKey: ['genres'],
-    queryFn: apiClient.getAll,
+    queryFn: () => apiClient.getAll(),
     staleTime: 24 * 60 * 60 * 1000, // 24 hours cache time
     initialData: {count: genres.length, results: genres } // load it from genre ts file for temparory
 })

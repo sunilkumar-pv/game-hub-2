@@ -1,4 +1,4 @@
-import { Platform } from "../hooks/useGames";
+import { Platform } from "../hooks/usePlatforms";
 import { Text, Icon, HStack } from "@chakra-ui/react";
 import { FaWindows, FaApple, FaLinux, FaXbox, FaPlaystation, FaAndroid } from "react-icons/fa";
 import { MdPhoneIphone } from "react-icons/md";
