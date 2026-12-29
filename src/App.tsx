@@ -54,7 +54,7 @@ function App() {
           <GameHeading gameQuery={gameQuery} />
 
           <Flex gap={5} marginBottom={1} marginTop={4}>
-            <PlatformSelector 
+            <PlatformSelector
               onSelectPlatform={(platform) =>
                 setGameQuery({ ...gameQuery, platform })
               }
