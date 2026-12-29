@@ -1,4 +1,3 @@
-import useData from "../hooks/useData";
 import useGenres, { Genre } from "../hooks/useGenres";
 import {
   Button,
@@ -18,7 +17,6 @@ interface Props {
 }
 
 const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
-  //   const { data: genres, isLoading, error } = useData<Genre>("/genres");
   const { data: genres, isLoading, error } = useGenres();
 
   if (isLoading) return <Spinner />;
@@ -31,7 +29,7 @@ const GenreList = ({ onSelectGenre, selectedGenre }: Props) => {
         Genres
       </Heading>
       <List>
-        {genres.map((genre) => (
+        {genres?.results.map((genre) => (
           <ListItem key={genre.id} paddingY={2}>
             <HStack paddingY={1}>
               <Image
