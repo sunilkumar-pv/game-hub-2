@@ -1,5 +1,6 @@
 
 import { create } from 'zustand';
+import { mountStoreDevtool } from 'simple-zustand-devtools';
 
 interface GameQuery {
   genreId?: number;
@@ -31,5 +32,10 @@ const useGameQueryStore = create<GameQueryStore>((set) => ({
         gameQuery: { ...state.gameQuery, sortOrder }
     }))
 }));
+ 
+// if(process.env.NODE_ENV === 'development')
+//     mountStoreDevtool('GameQueryStore', useGameQueryStore);
+// npm i @types/node this is not working so commented out due version 
+// consistency , so cant see in browser inspect state actions 
 
 export default useGameQueryStore;
