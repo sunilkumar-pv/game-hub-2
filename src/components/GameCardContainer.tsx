@@ -7,7 +7,15 @@ interface Props {
 
 const GameCardContainer = ({ children }: Props) => {
   return (
-    <Box borderRadius="md" overflow="hidden" boxShadow="md">
+    <Box
+      _hover={{
+        transform: "scale(1.03)",
+        transition: 'transform .15s ease-in'
+      }}
+      borderRadius="md"
+      overflow="hidden"
+      boxShadow="md"
+    >
       {children}
     </Box>
   );
