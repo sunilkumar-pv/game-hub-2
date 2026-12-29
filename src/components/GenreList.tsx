@@ -1,4 +1,5 @@
-import useGenres, { Genre } from "../hooks/useGenres";
+import useGenres from "../hooks/useGenres";
+import { Genre } from "../entities/Genre";
 import {
   Button,
   HStack,
@@ -12,14 +13,12 @@ import {
 import getCroppedImageUrl from "../services/image-url";
 import useGameQueryStore from "../store";
 
- 
-
-const GenreList = ( ) => {
+const GenreList = () => {
   const { data: genres, isLoading, error } = useGenres();
-   const selectedGenreId = useGameQueryStore(s => s.gameQuery.genreId);
-   const setSelectedGenreId = useGameQueryStore(s => s.setGenreId);
-  
-   if (isLoading) return <Spinner />;
+  const selectedGenreId = useGameQueryStore((s) => s.gameQuery.genreId);
+  const setSelectedGenreId = useGameQueryStore((s) => s.setGenreId);
+
+  if (isLoading) return <Spinner />;
 
   if (error) return <Text>Error loading genres</Text>;
 

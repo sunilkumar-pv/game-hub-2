@@ -1,5 +1,5 @@
 import { Card, CardBody, Heading, HStack, Image, Text } from "@chakra-ui/react";
-import { Game } from "../hooks/useGames";
+import { Game } from "../hooks/Game";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCroppedImageUrl from "../services/image-url";
@@ -26,7 +26,7 @@ const GameCard = ({ game }: Props) => {
           <CriticScore score={game.metacritic || 0} />
         </HStack>
         <Heading fontSize="2xl">
-          <Link to={'/games/' + game.slug}> {game.name} </Link>
+          <Link to={"/games/" + game.slug}> {game.name} </Link>
 
           <Emoji rating={game.rating_top} />
         </Heading>
