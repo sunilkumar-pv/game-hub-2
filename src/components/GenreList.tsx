@@ -10,19 +10,16 @@ import {
   Text,
 } from "@chakra-ui/react";
 import getCroppedImageUrl from "../services/image-url";
+import useGameQueryStore from "../store";
 
-interface Props {
-  onSelectGenre: (genre: Genre) => void;
-  selectedGenreId: number;
-}
+ 
 
-const GenreList = ({
-  onSelectGenre,
-  selectedGenreId
-}: Props) => {
+const GenreList = ( ) => {
   const { data: genres, isLoading, error } = useGenres();
-
-  if (isLoading) return <Spinner />;
+   const selectedGenreId = useGameQueryStore(s => s.gameQuery.genreId);
+   const setSelectedGenreId = useGameQueryStore(s => s.setGenreId);
+  
+   if (isLoading) return <Spinner />;
 
   if (error) return <Text>Error loading genres</Text>;
 
@@ -46,7 +43,7 @@ const GenreList = ({
                 textAlign="left"
                 variant="link"
                 fontSize="lg"
-                onClick={() => onSelectGenre(genre)}
+                onClick={() => setSelectedGenreId(genre.id)}
                 fontWeight={selectedGenreId === genre.id ? "bold" : "normal"}
               >
                 {genre.name}
