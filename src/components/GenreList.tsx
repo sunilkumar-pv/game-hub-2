@@ -2,6 +2,7 @@ import useGenres from "../hooks/useGenres";
 import { Genre } from "../entities/Genre";
 import {
   Button,
+  Divider,
   HStack,
   Image,
   List,
@@ -24,9 +25,10 @@ const GenreList = () => {
 
   return (
     <>
-      <Heading fontSize="2xl" textAlign="center" marginBottom={1} marginTop={3}>
+      <Heading fontSize="2xl"   marginBottom={1} marginTop={3}>
         Genres
       </Heading>
+      <Divider marginBottom={3} />
       <List>
         {genres?.results.map((genre) => (
           <ListItem key={genre.id} paddingY={2}>

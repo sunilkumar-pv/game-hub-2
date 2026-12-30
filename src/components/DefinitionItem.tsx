@@ -1,4 +1,4 @@
-import { Box, Heading } from "@chakra-ui/react";
+import { Box, Divider, Heading } from "@chakra-ui/react";
 import { ReactNode } from "react";
 
 
@@ -14,6 +14,7 @@ const DefinationItem = ({term, children}: Props) => {
                 {term}
             </Heading>
             <dd>
+                <Divider marginTop={1} marginBottom={3} />
                 {children}
             </dd>
         </Box>

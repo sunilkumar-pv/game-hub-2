@@ -1,4 +1,4 @@
-import { SimpleGrid, Text } from "@chakra-ui/react";
+import { ListItem, SimpleGrid, UnorderedList } from "@chakra-ui/react";
 import { Game } from "../entities/Game";
 import CriticScore from "./CriticScore";
 import DefinationItem from "./DefinitionItem";
@@ -9,11 +9,13 @@ interface Props {
 
 const GameAttributes = ({ game }: Props) => {
   return (
-    <SimpleGrid columns={2} as="dl">
+    <SimpleGrid columns={2} spacingX={6} as="dl">
       <DefinationItem term="Platforms">
-        {game.parent_platforms?.map(({ platform }) => (
-          <Text key={platform.id}>{platform.name}</Text>
-        ))}
+        <UnorderedList>
+          {game.parent_platforms?.map(({ platform }) => (
+            <ListItem key={platform.id}>{platform.name}</ListItem>
+          ))}
+        </UnorderedList>
       </DefinationItem>
 
       <DefinationItem term="Metascore">
@@ -21,15 +23,19 @@ const GameAttributes = ({ game }: Props) => {
       </DefinationItem>
 
       <DefinationItem term="Genres">
-        {game.genres.map((genre) => (
-          <Text key={genre.id}>{genre.name}</Text>
-        ))}
+        <UnorderedList>
+          {game.genres.map((genre) => (
+            <ListItem key={genre.id}>{genre.name}</ListItem>
+          ))}
+        </UnorderedList>
       </DefinationItem>
 
       <DefinationItem term="Publishers">
-        {game.publishers?.map((publisher) => (
-          <Text key={publisher.id}>{publisher.name}</Text>
-        ))}
+        <UnorderedList>
+          {game.publishers?.map((publisher) => (
+            <ListItem key={publisher.id}>{publisher.name}</ListItem>
+          ))}
+        </UnorderedList>
       </DefinationItem>
     </SimpleGrid>
   );
